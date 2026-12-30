@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+- **Scroll Capture with fixed bars.** A bar fixed to the bottom of the page (cookie notice, tab bar, chat button) was repeated down the image, or threw off the alignment so the capture stopped early. Fixed bars at the top and bottom now appear once each.
+- Scroll Capture no longer drops one row of pixels at every seam.
+
 ## [3] - 2026-10-29
 
 Versions are whole numbers from now on (v3, v4, …); there are no dotted versions after 1.0.2. **If you are on 1.0.2 or earlier, the in-app update check can't read `v3` — download this DMG manually once**; later updates are detected as usual.

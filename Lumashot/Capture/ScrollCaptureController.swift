@@ -499,14 +499,9 @@ final class ScrollCaptureController {
             detectHeader(current: currentFrame, previous: previousFrame, shiftPx: offsetPx)
         }
 
-        // Use Vision's offset directly — pixel refinement can worsen it on
-        // low-contrast / dark-themed content. Bias by -1px so strips overlap by
-        // 1 extra row: the newer frame overwrites that row, hiding any sub-pixel
-        // rendering differences at the seam boundary.
-        let safeOffset = max(1, offsetPx - 1)
-
-        // Incremental stitch: merge new content into mergedImage
-        mergeNewContent(currentFrame: currentFrame, offsetPx: safeOffset)
+        // Incremental stitch: merge new content into mergedImage. Use Vision's offset
+        // directly — pixel refinement can worsen it on low-contrast / dark-themed content.
+        mergeNewContent(currentFrame: currentFrame, offsetPx: offsetPx)
 
         shotA = currentFrame
         stripCount += 1
@@ -519,7 +514,9 @@ final class ScrollCaptureController {
     }
 
     /// Merges the newly-scrolled content from `currentFrame` into `mergedImage`.
-    /// Only the new rows (below the overlap region) are appended.
+    /// The seam sits in the middle of the overlap, away from both edges of the viewport:
+    /// the new frame paints over any fixed bar at the bottom of the previous one, and
+    /// its own fixed header stays above the seam. Each bar ends up in the result once.
     private func mergeNewContent(currentFrame: CGImage, offsetPx: Int) {
         guard let existing = mergedImage else {
             mergedImage = currentFrame
@@ -542,17 +539,12 @@ final class ScrollCaptureController {
         // Draw existing image at the top (CGContext: bottom-left origin, so top = highest y)
         ctx.draw(existing, in: CGRect(x: 0, y: newRows, width: w, height: existingH))
 
-        if headerDetectionDone && headerHeight > 0 {
-            // Sticky header detected: only append the bottom newRows pixels.
-            let stripY = currentFrame.height - newRows
-            if let strip = currentFrame.cropping(to: CGRect(
-                x: 0, y: stripY, width: w, height: newRows)) {
-                ctx.draw(strip, in: CGRect(x: 0, y: 0, width: w, height: newRows))
-            }
-        } else {
-            // No header: draw full current frame with natural overlap.
-            ctx.draw(currentFrame, in: CGRect(x: 0, y: 0, width: w, height: currentFrame.height))
-        }
+        let overlapRows = currentFrame.height - newRows
+        let headerRows = headerDetectionDone ? headerHeight : 0
+        let seamY = min(overlapRows, (headerRows + overlapRows) / 2)
+        let stripH = currentFrame.height - seamY
+        guard let strip = currentFrame.cropping(to: CGRect(x: 0, y: seamY, width: w, height: stripH)) else { return }
+        ctx.draw(strip, in: CGRect(x: 0, y: 0, width: w, height: stripH))
 
         guard let merged = ctx.makeImage() else { return }
         mergedImage = merged
@@ -648,8 +640,7 @@ final class ScrollCaptureController {
             detectHeader(current: currentFrame, previous: previousFrame, shiftPx: offsetPx)
         }
 
-        let safeOffset = max(1, offsetPx - 1)
-        mergeNewContent(currentFrame: currentFrame, offsetPx: safeOffset)
+        mergeNewContent(currentFrame: currentFrame, offsetPx: offsetPx)
 
         shotA = currentFrame
         stripCount += 1
@@ -670,16 +661,54 @@ final class ScrollCaptureController {
 
     // MARK: - Vision shift detection
 
-    /// Vision framework translational image registration.
-    /// Crops out frozen header and/or scrollbar for more accurate results.
+    /// Scroll offset between two frames. Fixed bars don't move, so they pull the registration
+    /// towards a wrong offset: rows at the top and bottom that didn't change are left out.
+    /// If the frame still seems not to have scrolled (e.g. see-through bars, whose pixels do
+    /// change), measure again on the middle three fifths only.
     private func visionShift(current: CGImage, previous: CGImage) -> CGFloat? {
+        let still = unchangedEdgeRows(current: current, previous: previous)
+        let shift = registerShift(current: current, previous: previous, cropTop: still.top, cropBottom: still.bottom)
+        if let shift = shift, abs(shift) >= CGFloat(current.height / 10) { return shift }
+        let fifth = current.height / 5
+        return registerShift(current: current, previous: previous, cropTop: fifth, cropBottom: fifth) ?? shift
+    }
+
+    /// Number of rows, counted from the top and from the bottom, that are the same in both frames
+    /// (at most a quarter of the frame each).
+    private func unchangedEdgeRows(current: CGImage, previous: CGImage) -> (top: Int, bottom: Int) {
+        guard current.width == previous.width, current.height == previous.height,
+              current.bytesPerRow == previous.bytesPerRow,
+              let curData = current.dataProvider?.data, let prevData = previous.dataProvider?.data,
+              let cur = CFDataGetBytePtr(curData), let prev = CFDataGetBytePtr(prevData) else { return (0, 0) }
+        defer { withExtendedLifetime((curData, prevData)) {} }
+
+        let h = current.height
+        let columns = stride(from: 0, to: max(4, current.width - rightMarginPx) * 4, by: 16)
+        func isUnchanged(_ row: Int) -> Bool {
+            let offset = row * current.bytesPerRow
+            var sad = 0
+            var samples = 0
+            for col in columns {
+                for i in (offset + col)..<(offset + col + 3) { sad += abs(Int(cur[i]) - Int(prev[i])) }
+                samples += 1
+            }
+            return sad <= samples * 8
+        }
+
+        let limit = h / 4
+        let top = (0..<limit).first { !isUnchanged($0) } ?? limit
+        let bottom = (0..<limit).first { !isUnchanged(h - 1 - $0) } ?? limit
+        return (top, bottom)
+    }
+
+    /// Vision framework translational image registration, ignoring the given rows and the scrollbar.
+    private func registerShift(current: CGImage, previous: CGImage, cropTop: Int, cropBottom: Int) -> CGFloat? {
         var curImg = current
         var prevImg = previous
-        let maxCropY = current.height / 5
-        let cropY = headerDetectionDone ? min(headerHeight, maxCropY) : 0
+        let cropY = cropTop
         let cropW = current.width - rightMarginPx
-        let cropH = current.height - cropY
-        if cropY > 0 || rightMarginPx > 0 {
+        let cropH = current.height - cropTop - cropBottom
+        if cropY > 0 || cropBottom > 0 || rightMarginPx > 0 {
             guard cropH > 20 && cropW > 20 else { return nil }
             let cropRect = CGRect(x: 0, y: cropY, width: cropW, height: cropH)
             guard let cc = current.cropping(to: cropRect),
