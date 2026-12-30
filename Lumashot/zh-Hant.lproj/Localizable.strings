@@ -20,6 +20,7 @@
 "Capture OCR" = "擷取 OCR";
 "Quick Capture" = "快速擷取";
 "Scroll Capture" = "捲動擷取";
+"Capture Web Page" = "擷取網頁";
 "Capture Last Area" = "擷取上次區域";
 "Capture Delay" = "延遲擷取";
 "None" = "無";
@@ -564,6 +565,7 @@
 "Start area recording" = "開始區域錄製";
 "Start full-screen recording" = "開始全螢幕錄製";
 "Start scroll capture" = "開始捲動擷取";
+"Open a web page to capture" = "開啟要擷取的網頁";
 "Stop the current recording" = "停止目前的錄製";
 "Supported URL Scheme Commands" = "支援的 URL Scheme 指令";
 "The file extension is appended automatically. Slashes and colons in {window} become dashes." = "副檔名會自動附加。{window} 中的斜線與冒號會變成破折號。";
@@ -607,3 +609,15 @@
 "Local Model Failed" = "本機模型失敗";
 "HDR capture applies to this screenshot on supported Macs." = "HDR 僅套用於本次截圖（需要支援的 Mac）。";
 "HDR output enabled - confirm to save HEIC" = "HDR 輸出已開啟 - 確認後儲存 HEIC";
+
+/* Web Page Capture */
+"Capture Full Page" = "擷取整頁";
+"Enter a web address" = "輸入網址";
+"Enter a valid web address." = "請輸入有效的網址。";
+"Capturing page…" = "正在擷取網頁…";
+"This page could not be captured." = "無法擷取此網頁。";
+"The page was cut off" = "網頁未擷取完整";
+"It is longer than the maximum height for scroll captures. You can raise the limit in Settings." = "網頁長度超過捲動擷取的最大高度，可在設定中調高上限。";
+"Back" = "返回";
+"Forward" = "前進";
+"Reload" = "重新載入";

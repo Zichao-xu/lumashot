@@ -45,6 +45,24 @@ extension AppDelegate {
         startCapture(fromMenu: true)
     }
 
+    @objc func captureWebPage() {
+        openWebCapture(address: nil)
+    }
+
+    /// Show the web page capture window, loading `address` right away if given.
+    func openWebCapture(address: String?) {
+        guard !isCapturing, recordingEngine == nil else { return }
+        if webCaptureController == nil {
+            previousApp = NSWorkspace.shared.frontmostApplication
+            let controller = WebCaptureWindowController()
+            controller.onCapture = { [weak self] image in self?.deliverFullPageCapture(image) }
+            controller.onClose = { [weak self] in self?.webCaptureController = nil }
+            webCaptureController = controller
+        }
+        webCaptureController?.show()
+        if let address { webCaptureController?.load(address: address) }
+    }
+
     /// Open the capture overlay with the last selection area pre-applied.
     /// If no previous selection exists, falls back to a normal capture.
     @objc func captureLastArea() {

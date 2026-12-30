@@ -31,6 +31,7 @@ Lumashot/
 │   ├── ScreenCaptureManager.swift      # Multi-screen capture via ScreenCaptureKit (async/await)
 │   ├── RecordingEngine.swift           # Screen recording (MP4 via AVAssetWriter, GIF via GIFEncoder)
 │   ├── ScrollCaptureController.swift   # Scroll capture with SAD-based stitching
+│   ├── WebPageCapturer.swift           # Full-page capture of a WKWebView, tiled per viewport
 │   └── GIFEncoder.swift               # Animated GIF from video frames
 │
 ├── Services/
@@ -103,6 +104,7 @@ Lumashot/
 │       ├── PreferencesWindowController.swift  # Settings: General, Tools, Recording tabs
 │       ├── OCRResultController.swift          # Text recognition results window with translation
 │       ├── HistoryOverlayController.swift     # Recent captures visual overlay panel
+│       ├── WebCaptureWindowController.swift   # Browser window for full web page captures
 │       ├── UploadToastController.swift        # Upload progress/success toast
 │       ├── RecordingControlView.swift         # Click-through recording control overlay
 │       ├── RecordingToastView.swift           # Toast notification after recording completes
@@ -250,6 +252,7 @@ Copy to clipboard, Save to file (PNG/JPEG/HEIC/WebP), Pin (floating always-on-to
 - **Video Editor:** Standalone video editor window for trimming, exporting, and uploading recorded videos
 - **Screen Recording:** MP4/GIF, annotation mode during recording, configurable FPS (up to 120fps), mouse click highlighting, system audio capture
 - **Scroll Capture:** Automatic scroll detection + stitching via SAD matching
+- **Web Page Capture:** Loads a page in a WKWebView and captures its full height at 2x or higher
 - **Auto-Redact:** Right-click filled rect → regex patterns (emails, phones, SSN, credit cards, IPs, AWS keys, bearer tokens)
 - **Barcode/QR Detection:** Live Vision detection with decoded payload, open/copy actions
 - **Floating Thumbnail:** Stackable, draggable, auto-dismiss, quick actions

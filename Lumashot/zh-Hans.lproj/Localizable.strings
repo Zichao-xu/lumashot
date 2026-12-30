@@ -20,6 +20,7 @@
 "Capture OCR" = "捕获 OCR";
 "Quick Capture" = "快速捕获";
 "Scroll Capture" = "滚动捕获";
+"Capture Web Page" = "捕获网页";
 "Capture Last Area" = "捕获上次区域";
 "Capture Delay" = "延时捕获";
 "None" = "无";
@@ -564,6 +565,7 @@
 "Start area recording" = "开始区域录制";
 "Start full-screen recording" = "开始全屏录制";
 "Start scroll capture" = "开始滚动捕获";
+"Open a web page to capture" = "打开要截取的网页";
 "Stop the current recording" = "停止当前录制";
 "Supported URL Scheme Commands" = "支持的 URL Scheme 命令";
 "The file extension is appended automatically. Slashes and colons in {window} become dashes." = "文件扩展名会自动附加。{window} 中的斜杠和冒号会变为短横线。";
@@ -618,3 +620,15 @@
 "Model download failed:" = "模型下载失败：";
 "Model file not found after download" = "下载完成后找不到模型文件";
 "Model file too small (%lld bytes) - download may be corrupted" = "模型文件过小（%lld 字节），下载可能已损坏";
+
+/* Web Page Capture */
+"Capture Full Page" = "截取整页";
+"Enter a web address" = "输入网址";
+"Enter a valid web address." = "请输入有效的网址。";
+"Capturing page…" = "正在截取网页…";
+"This page could not be captured." = "无法截取此网页。";
+"The page was cut off" = "网页未截全";
+"It is longer than the maximum height for scroll captures. You can raise the limit in Settings." = "网页长度超过了滚动捕获的最大高度，可在设置中调高上限。";
+"Back" = "后退";
+"Forward" = "前进";
+"Reload" = "重新载入";

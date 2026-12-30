@@ -94,6 +94,12 @@ extension AppDelegate {
         HotkeyManager.applyMenuShortcut(for: .scrollCapture, to: scrollCaptureItem)
         menu.addItem(scrollCaptureItem)
 
+        let webCaptureItem = NSMenuItem(title: L("Capture Web Page"), action: #selector(captureWebPage), keyEquivalent: "")
+        webCaptureItem.target = self
+        webCaptureItem.image = NSImage(systemSymbolName: "globe", accessibilityDescription: nil)
+        HotkeyManager.applyMenuShortcut(for: .webCapture, to: webCaptureItem)
+        menu.addItem(webCaptureItem)
+
         // Capture Delay submenu
         let delayItem = NSMenuItem(title: L("Capture Delay"), action: nil, keyEquivalent: "")
         delayItem.image = NSImage(systemSymbolName: "timer", accessibilityDescription: nil)

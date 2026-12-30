@@ -56,6 +56,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     /// The overlay controller whose selection is being scroll-captured.
     var scrollCaptureOverlayController: OverlayWindowController?
     var scrollCapturePreviewPanel: ScrollCapturePreviewPanel?
+    var webCaptureController: WebCaptureWindowController?
     var statusBarMenu: NSMenu?
 
     /// Shared capture sound — loaded once, reused everywhere.

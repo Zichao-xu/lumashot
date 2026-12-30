@@ -38,6 +38,11 @@ Lumashot integrates with the following optional third-party services. Use of the
 - **Data sent:** The image file you choose to upload.
 - **imgbb's privacy policy:** [https://imgbb.com/privacy](https://imgbb.com/privacy)
 
+### Web page capture
+- **Purpose:** Capture a full web page that you open in Lumashot's Capture Web Page window.
+- **Data sent:** The page loads directly from its website, as in any browser. Lumashot sends nothing else.
+- **Cookies and sign-ins:** Kept in memory only and discarded when Lumashot quits.
+
 ### GitHub Releases update checks
 - **Purpose:** Check whether a newer Lumashot DMG has been published.
 - **Data sent:** When automatic update checks are enabled, Lumashot requests `https://api.github.com/repos/Zichao-xu/lumashot/releases` about every 10 minutes. No telemetry payload is sent by Lumashot; GitHub receives the standard metadata that accompanies any HTTPS request.

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Capture Web Page.** Open a page in the new window (menu bar, an optional shortcut, or `lumashot://web-capture?url=…`) and capture its full height in one sharp image, at 2x or higher on any display. Lazy-loaded images are loaded first, and fixed or sticky headers appear only once. Sign-ins last until Lumashot quits. Does not need Screen Recording permission.
+
 ## [3] - 2026-10-29
 
 Versions are whole numbers from now on (v3, v4, …); there are no dotted versions after 1.0.2. **If you are on 1.0.2 or earlier, the in-app update check can't read `v3` — download this DMG manually once**; later updates are detected as usual.

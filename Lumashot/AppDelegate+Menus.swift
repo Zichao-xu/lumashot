@@ -120,6 +120,9 @@ extension AppDelegate {
         case "record":              recordArea()
         case "record-fullscreen":   recordFullScreen()
         case "scroll-capture":      scrollCapture()
+        case "web-capture":
+            let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+            openWebCapture(address: components?.queryItems?.first(where: { $0.name == "url" })?.value)
         case "history":             showHistoryOverlay()
         case "settings":            openSettings()
         case "stop-recording":      stopRecording()

@@ -38,6 +38,9 @@ extension AppDelegate {
             },
             captureLastArea: { [weak self] in
                 DispatchQueue.main.async { self?.captureLastArea() }
+            },
+            webCapture: { [weak self] in
+                DispatchQueue.main.async { self?.captureWebPage() }
             }
         )
     }

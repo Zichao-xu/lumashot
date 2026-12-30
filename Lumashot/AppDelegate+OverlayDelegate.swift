@@ -850,7 +850,12 @@ extension AppDelegate: OverlayWindowControllerDelegate {
         dismissOverlays()
 
         guard let image = finalImage else { return }
+        deliverFullPageCapture(image)
+    }
 
+    /// Output a finished scroll or web page capture according to the user's
+    /// quick capture settings.
+    func deliverFullPageCapture(_ image: NSImage) {
         ScreenshotHistory.shared.add(image: image)
         let entryID = ScreenshotHistory.shared.entries.first?.id
         // quickCaptureMode: 0=save, 1=copy, 2=both, 3=do nothing (thumbnail only)

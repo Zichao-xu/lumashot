@@ -20,6 +20,7 @@
 "Capture OCR" = "Capture OCR";
 "Quick Capture" = "Quick Capture";
 "Scroll Capture" = "Scroll Capture";
+"Capture Web Page" = "Capture Web Page";
 "Capture Delay" = "Capture Delay";
 "None" = "None";
 "%d seconds" = "%d seconds";
@@ -565,6 +566,7 @@
 "Start area recording" = "Start area recording";
 "Start full-screen recording" = "Start full-screen recording";
 "Start scroll capture" = "Start scroll capture";
+"Open a web page to capture" = "Open a web page to capture";
 "Stop the current recording" = "Stop the current recording";
 "Supported URL Scheme Commands" = "Supported URL Scheme Commands";
 "The file extension is appended automatically. Slashes and colons in {window} become dashes." = "The file extension is appended automatically. Slashes and colons in {window} become dashes.";
@@ -607,3 +609,15 @@
 "Local Model Failed" = "Local Model Failed";
 "HDR capture applies to this screenshot on supported Macs." = "HDR capture applies to this screenshot on supported Macs.";
 "HDR output enabled - confirm to save HEIC" = "HDR output enabled - confirm to save HEIC";
+
+/* Web Page Capture */
+"Capture Full Page" = "Capture Full Page";
+"Enter a web address" = "Enter a web address";
+"Enter a valid web address." = "Enter a valid web address.";
+"Capturing page…" = "Capturing page…";
+"This page could not be captured." = "This page could not be captured.";
+"The page was cut off" = "The page was cut off";
+"It is longer than the maximum height for scroll captures. You can raise the limit in Settings." = "It is longer than the maximum height for scroll captures. You can raise the limit in Settings.";
+"Back" = "Back";
+"Forward" = "Forward";
+"Reload" = "Reload";

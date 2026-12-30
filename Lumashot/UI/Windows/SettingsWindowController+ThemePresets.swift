@@ -204,6 +204,7 @@ extension SettingsWindowController {
             ("lumashot://record-fullscreen",   L("Start full-screen recording")),
             ("lumashot://stop-recording",      L("Stop the current recording")),
             ("lumashot://scroll-capture",      L("Start scroll capture")),
+            ("lumashot://web-capture?url=https://example.com", L("Open a web page to capture")),
             ("lumashot://history",             L("Open the recent captures overlay")),
             ("lumashot://settings",            L("Open this settings window")),
             ("lumashot://open?file=/path.png", L("Open an image file in the editor")),
